@@ -14,7 +14,24 @@
     <div class="screen active">
       <div class="stars"></div>
       <div class="creator-container" style="max-width: 420px; text-align: center;">
-        <p id="callback-status">Signing you in…</p>
+        <header class="creator-header" style="margin-bottom: 1.25rem;">
+          <div class="logo-badge">
+            <svg class="logo-mark" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
+              <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 36 V26 a10 10 0 0 1 10 -10 h22 a10 10 0 0 1 10 10 v10"/>
+                <rect x="8" y="35" width="56" height="20" rx="10"/>
+                <path d="M17 55 v5"/><path d="M55 55 v5"/>
+              </g>
+              <path d="M62 4.5 Q63.95 9.05 68.5 11 Q63.95 12.95 62 17.5 Q60.05 12.95 55.5 11 Q60.05 9.05 62 4.5 Z" fill="currentColor"/>
+            </svg>
+            OMNILAUNGE
+          </div>
+          <h1 style="font-size: 1.6rem;">Signing you in</h1>
+        </header>
+        <div id="callback-spinner" class="callback-spinner" aria-hidden="true">
+          <span class="material-symbols-outlined">progress_activity</span>
+        </div>
+        <p id="callback-status" class="callback-status">Finishing sign-in…</p>
         <div id="callback-banner" class="auth-banner" role="alert"></div>
         <p class="auth-footer-link"><a href="/login.html">Back to sign in</a></p>
       </div>

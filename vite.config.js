@@ -13,6 +13,13 @@ export default defineConfig({
         target: 'http://localhost:8000',
         ws: true,
       },
+      // Auth API calls (login, register, /api/auth/providers) go to the
+      // backend in dev; without this the SPA fallback serves index.html's
+      // HTML for them and provider metadata parsing fails.
+      '/api': {
+        target: 'http://localhost:8000',
+        changeOrigin: true,
+      },
     },
   },
   build: {

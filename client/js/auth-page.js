@@ -15,6 +15,17 @@ import {
 const refreshTokenStore = createRefreshTokenStore();
 const pkceStore = createPkceStore();
 
+// Material Symbols glyph shown at the leading edge of each OAuth2 provider
+// button, keyed by the provider name the backend reports.
+const PROVIDER_ICONS = {
+  azure: 'cloud',
+  microsoft: 'cloud',
+  entra: 'cloud',
+  google: 'language',
+  github: 'code',
+  cognito: 'cloud_done',
+};
+
 const loginTabBtn = document.getElementById('login-tab-btn');
 const registerTabBtn = document.getElementById('register-tab-btn');
 const loginForm = document.getElementById('login-form');
@@ -54,7 +65,19 @@ function showTab(tab) {
   registerForm.hidden = isLogin;
   loginTabBtn.classList.toggle('active', isLogin);
   registerTabBtn.classList.toggle('active', !isLogin);
+  loginTabBtn.setAttribute('aria-selected', String(isLogin));
+  registerTabBtn.setAttribute('aria-selected', String(!isLogin));
   authTitle.textContent = isLogin ? 'Welcome back' : 'Create your account';
+  const subtitle = document.querySelector('#auth-screen .subtitle');
+  if (subtitle) {
+    subtitle.textContent = isLogin
+      ? 'Sign in to save your progress and manage your rooms.'
+      : 'Create an account to build rooms and keep your progress.';
+  }
+  // Only the cross-link for the *other* tab is shown, so the footer never
+  // offers both directions at once.
+  if (registrationToggle) registrationToggle.hidden = !isLogin;
+  if (loginToggle) loginToggle.hidden = isLogin;
   clearBanner();
 }
 
@@ -132,8 +155,11 @@ async function initProviders() {
     const providers = await fetchProviders(window.fetch.bind(window));
     if (providers.local_registration_enabled) {
       registerTabBtn.hidden = false;
+      // showTab() owns which cross-link is visible; revealing the elements
+      // here only makes them *available* for the active tab's state.
       registrationToggle.hidden = false;
       loginToggle.hidden = false;
+      showTab('login');
     }
     // Defaults to allowed if the field is somehow missing, matching the
     // backend's own AUTH_ALLOW_GUEST_ACCESS default (fail open to the
@@ -148,7 +174,15 @@ async function initProviders() {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'auth-provider-btn';
-        btn.textContent = provider.label;
+        // Material Symbols icon per provider, falling back to a generic key
+        // icon for unknown providers so every button keeps its leading glyph.
+        const icon = document.createElement('span');
+        icon.className = 'material-symbols-outlined auth-provider-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = PROVIDER_ICONS[provider.name] || 'key';
+        const label = document.createElement('span');
+        label.textContent = provider.label;
+        btn.append(icon, label);
         btn.addEventListener('click', async () => {
           const { verifier, challenge } = await generatePkcePair();
           const state = generateOAuth2State();

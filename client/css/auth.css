@@ -2,6 +2,21 @@
    .creator-container/.username-input/.enter-btn classes from styles.css so
    this page matches the rest of the app without duplicating its theme. */
 
+/* Center the auth card on screen, matching the creator screen's layout.
+   #creator-screen gets this from styles.css; #auth-screen needs its own
+   declaration because it is a separate screen element. */
+#auth-screen {
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 25% 15%, var(--glow-1) 0%, transparent 58%),
+    radial-gradient(ellipse at 82% 85%, var(--glow-2) 0%, transparent 58%),
+    radial-gradient(ellipse at 50% 100%, var(--glow-3) 0%, transparent 60%),
+    var(--md-background);
+  position: relative;
+  overflow: hidden;
+}
+
 .auth-tabs {
   display: flex;
   gap: 0.5rem;
@@ -43,6 +58,16 @@
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+}
+
+/* Visible field labels above each input (M3 outlined text field pattern),
+   replacing placeholder-only labeling. */
+.auth-field-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--md-on-surface-variant);
+  padding-left: 0.25rem;
 }
 
 .auth-field-error {
@@ -112,12 +137,70 @@
   color: var(--md-on-surface);
   font-family: 'Roboto', sans-serif;
   font-size: 0.95rem;
+  font-weight: 500;
   cursor: pointer;
-  transition: background var(--md-duration-short) var(--md-easing-standard);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  transition: background var(--md-duration-short) var(--md-easing-standard),
+    border-color var(--md-duration-short) var(--md-easing-standard),
+    box-shadow var(--md-duration-short) var(--md-easing-standard);
 }
 
 .auth-provider-btn:hover {
   background: var(--md-surface-container-highest);
+  border-color: var(--md-primary);
+  box-shadow: var(--md-elevation-1);
+}
+
+.auth-provider-btn:active {
+  transform: scale(0.98);
+}
+
+.auth-provider-icon {
+  font-size: 1.2rem;
+  color: var(--md-primary);
+}
+
+/* Submit buttons show a leading arrow that nudges right on hover, matching
+   the creator screen's "Enter the Lounge" affordance. */
+.enter-btn .enter-btn-icon {
+  font-size: 1.2rem;
+  transition: transform var(--md-duration-short) var(--md-easing-standard);
+}
+
+.enter-btn:hover:not(:disabled) .enter-btn-icon {
+  transform: translateX(3px);
+}
+
+/* OAuth2 callback page: centered spinner while the token exchange runs. */
+.callback-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.75rem 0 1rem;
+}
+
+.callback-spinner .material-symbols-outlined {
+  font-size: 2.2rem;
+  color: var(--md-primary);
+  animation: callbackSpin 1.1s linear infinite;
+}
+
+.callback-spinner[hidden] {
+  display: none;
+}
+
+@keyframes callbackSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.callback-status {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
 }
 
 .auth-footer-link {

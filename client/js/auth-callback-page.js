@@ -2,9 +2,11 @@ import { createPkceStore, createRefreshTokenStore, oauth2Callback } from '../../
 
 const statusEl = document.getElementById('callback-status');
 const bannerEl = document.getElementById('callback-banner');
+const spinnerEl = document.getElementById('callback-spinner');
 
 function showError(message) {
   statusEl.textContent = 'Sign-in failed';
+  if (spinnerEl) spinnerEl.hidden = true;
   bannerEl.textContent = message;
   bannerEl.className = 'auth-banner visible error';
 }

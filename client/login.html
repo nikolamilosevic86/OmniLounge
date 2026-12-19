@@ -33,9 +33,9 @@
           <p class="subtitle">Sign in to save your progress and manage your rooms.</p>
         </header>
 
-        <div class="auth-tabs">
-          <button type="button" class="auth-tab active" id="login-tab-btn">Sign in</button>
-          <button type="button" class="auth-tab" id="register-tab-btn" hidden>Register</button>
+        <div class="auth-tabs" role="tablist" aria-label="Sign in or register">
+          <button type="button" class="auth-tab active" id="login-tab-btn" role="tab" aria-selected="true">Sign in</button>
+          <button type="button" class="auth-tab" id="register-tab-btn" role="tab" aria-selected="false" hidden>Register</button>
         </div>
 
         <div id="auth-banner" class="auth-banner" role="alert"></div>
@@ -45,30 +45,41 @@
 
         <form id="login-form" class="auth-form">
           <div class="auth-field">
-            <input type="text" id="login-email-input" class="username-input" placeholder="Email or username" autocomplete="username" />
+            <label class="auth-field-label" for="login-email-input">Email or username</label>
+            <input type="text" id="login-email-input" class="username-input" placeholder="you@example.com" autocomplete="username" />
             <span class="auth-field-error" id="login-email-error"></span>
           </div>
           <div class="auth-field">
-            <input type="password" id="login-password-input" class="username-input" placeholder="Password" autocomplete="current-password" />
+            <label class="auth-field-label" for="login-password-input">Password</label>
+            <input type="password" id="login-password-input" class="username-input" placeholder="Your password" autocomplete="current-password" />
             <span class="auth-field-error" id="login-password-error"></span>
           </div>
-          <button type="submit" class="enter-btn" id="login-submit-btn">Sign in</button>
+          <button type="submit" class="enter-btn" id="login-submit-btn">
+            <span class="enter-btn-label">Sign in</span>
+            <span class="material-symbols-outlined enter-btn-icon" aria-hidden="true">arrow_forward</span>
+          </button>
         </form>
 
         <form id="register-form" class="auth-form" hidden>
           <div class="auth-field">
-            <input type="text" id="register-name-input" class="username-input" placeholder="Display name" autocomplete="name" maxlength="255" />
+            <label class="auth-field-label" for="register-name-input">Display name</label>
+            <input type="text" id="register-name-input" class="username-input" placeholder="How others will see you" autocomplete="name" maxlength="255" />
             <span class="auth-field-error" id="register-name-error"></span>
           </div>
           <div class="auth-field">
-            <input type="email" id="register-email-input" class="username-input" placeholder="Email" autocomplete="email" />
+            <label class="auth-field-label" for="register-email-input">Email</label>
+            <input type="email" id="register-email-input" class="username-input" placeholder="you@example.com" autocomplete="email" />
             <span class="auth-field-error" id="register-email-error"></span>
           </div>
           <div class="auth-field">
-            <input type="password" id="register-password-input" class="username-input" placeholder="Password (min. 8 characters)" autocomplete="new-password" />
+            <label class="auth-field-label" for="register-password-input">Password</label>
+            <input type="password" id="register-password-input" class="username-input" placeholder="Min. 8 characters" autocomplete="new-password" />
             <span class="auth-field-error" id="register-password-error"></span>
           </div>
-          <button type="submit" class="enter-btn" id="register-submit-btn">Create account</button>
+          <button type="submit" class="enter-btn" id="register-submit-btn">
+            <span class="enter-btn-label">Create account</span>
+            <span class="material-symbols-outlined enter-btn-icon" aria-hidden="true">arrow_forward</span>
+          </button>
         </form>
 
         <p class="auth-footer-link" id="registration-toggle" hidden>
