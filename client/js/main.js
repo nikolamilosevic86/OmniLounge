@@ -2841,27 +2841,33 @@ function renderPlayers() {
       talking, actionState, false, attackAngles
     );
     let svgEl = el.querySelector('.avatar-svg');
-    const tmp = document.createElement('div');
-    tmp.innerHTML = newSvg;
-    const newSvgEl = tmp.firstElementChild;
-    if (!stunned && !isWakingUp) {
-      newSvgEl.style.animationDelay = blinkDelay;
-      newSvgEl.querySelectorAll('.eye-l, .eye-r').forEach(eye => {
-        eye.style.animationDelay = blinkDelay;
-        const cx = eye.querySelector('ellipse')?.getAttribute('cx') || '50%';
-        const cy = eye.querySelector('ellipse')?.getAttribute('cy') || '50%';
-        eye.style.transformOrigin = `${cx}px ${cy}px`;
-      });
-    }
-    if (talking)              newSvgEl.classList.add('is-talking');
-    if (isHit && !stunned)    newSvgEl.classList.add('avatar-hit');
-    // No `avatar-ko-pose` class here: the KO look is driven entirely by the
-    // parent's `.room-player.is-ko`, which already styles `.avatar-svg`.
-
-    if (svgEl) {
-      el.replaceChild(newSvgEl, svgEl);
+    if (svgEl && svgEl._svgSrc === newSvg) {
+      // Identical markup (idle tick): keep the existing node so its CSS
+      // animations (blink / eye glance / lip chatter) are NOT restarted from
+      // keyframe 0 every 33ms. Only the runtime-driven classes need refreshing.
+      svgEl.classList.toggle('is-talking', talking);
+      svgEl.classList.toggle('avatar-hit', isHit && !stunned);
     } else {
-      el.appendChild(newSvgEl);
+      const tmp = document.createElement('div');
+      tmp.innerHTML = newSvg;
+      const newSvgEl = tmp.firstElementChild;
+      newSvgEl._svgSrc = newSvg;
+      if (!stunned && !isWakingUp) {
+        newSvgEl.style.animationDelay = blinkDelay;
+        newSvgEl.querySelectorAll('.eye-l, .eye-r').forEach(eye => {
+          eye.style.animationDelay = blinkDelay;
+        });
+      }
+      if (talking)              newSvgEl.classList.add('is-talking');
+      if (isHit && !stunned)    newSvgEl.classList.add('avatar-hit');
+      // No `avatar-ko-pose` class here: the KO look is driven entirely by the
+      // parent's `.room-player.is-ko`, which already styles `.avatar-svg`.
+
+      if (svgEl) {
+        el.replaceChild(newSvgEl, svgEl);
+      } else {
+        el.appendChild(newSvgEl);
+      }
     }
 
     // ── KO ♥ ZZZ indicator ─────────────────────────────────────────────────
@@ -3349,6 +3355,12 @@ function renderAiCharacters() {
     const tmp = document.createElement('div');
     tmp.innerHTML = renderAvatarSVG(appearance, 'normal');
     const newSvgEl = tmp.firstElementChild;
+    // Stagger NPC blinks too (same pattern as players) so a room full of
+    // characters doesn't blink in perfect unison.
+    newSvgEl.style.animationDelay = `${(obj.objectId.length % 7) * 0.6}s`;
+    newSvgEl.querySelectorAll('.eye-l, .eye-r').forEach(eye => {
+      eye.style.animationDelay = `${(obj.objectId.length % 7) * 0.6}s`;
+    });
     const svgEl = el.querySelector('.avatar-svg');
     if (svgEl) el.replaceChild(newSvgEl, svgEl);
     else el.insertBefore(newSvgEl, el.firstChild);
@@ -4772,14 +4784,23 @@ function renderRoomList() {
     const joinDisabled = isCurrent || !joinable;
     const joinLabel = isCurrent ? 'Current Room' : (joinable ? 'Join Room' : 'Room Full');
     const inviteHint = room.access === 'invite' ? 'Invite code required' : '';
+    const tags = Array.isArray(room.tags)
+      ? room.tags.filter(Boolean).slice(0, 3)
+      : String(room.tags || '').split(',').map((t) => t.trim()).filter(Boolean).slice(0, 3);
     card.innerHTML = `
-      <h4>${escapeHtml(room.name)}</h4>
+      <div class="room-card-head">
+        <h4>${escapeHtml(room.name)}</h4>
+        ${room.access === 'invite' ? '<span class="room-card-badge" title="Invite-only room"><span class="material-symbols-outlined" aria-hidden="true">lock</span>Invite</span>' : ''}
+      </div>
       <p>${escapeHtml(buildRoomMetaLine(room))}</p>
-      ${inviteHint ? `<p>${escapeHtml(inviteHint)}</p>` : ''}
+      ${tags.length ? `<div class="room-card-tags">${tags.map((t) => `<span class="room-card-tag">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+      ${inviteHint ? `<p class="room-card-hint">${escapeHtml(inviteHint)}</p>` : ''}
       <div class="room-card-actions">
         <button class="room-join-btn" data-room-id="${escapeHtml(room.id)}" ${joinDisabled ? 'disabled' : ''}>${joinLabel}</button>
       </div>
     `;
+
+    if (isCurrent) card.classList.add('current');
 
     const joinBtn = card.querySelector('.room-join-btn');
     if (!joinDisabled) {

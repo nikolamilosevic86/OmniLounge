@@ -280,6 +280,8 @@ a:focus-visible,
 
 .global-control-btn:hover {
   background: var(--md-surface-container-highest);
+  border-color: var(--md-primary);
+  color: var(--md-primary);
 }
 
 .global-control-btn:active {
@@ -562,13 +564,18 @@ a:focus-visible,
   font-weight: 500;
   cursor: pointer;
   transition: background var(--md-duration-short) var(--md-easing-standard),
-    border-color var(--md-duration-short) var(--md-easing-standard);
+    border-color var(--md-duration-short) var(--md-easing-standard),
+    transform var(--md-duration-short) var(--md-easing-standard);
   text-transform: capitalize;
 }
 
 .option-btn:hover {
   border-color: var(--md-primary);
-  background: rgba(244, 173, 219, 0.1);
+  background: var(--hover-overlay);
+}
+
+.option-btn:active {
+  transform: scale(0.96);
 }
 
 .option-btn.selected {
@@ -590,7 +597,8 @@ a:focus-visible,
   letter-spacing: 0.02em;
   cursor: pointer;
   transition: box-shadow var(--md-duration-short) var(--md-easing-standard),
-    transform var(--md-duration-short) var(--md-easing-standard);
+    transform var(--md-duration-short) var(--md-easing-standard),
+    filter var(--md-duration-short) var(--md-easing-standard);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -600,6 +608,15 @@ a:focus-visible,
 
 .enter-btn:hover:not(:disabled) {
   box-shadow: var(--md-elevation-3);
+  filter: brightness(1.06);
+}
+
+.enter-btn:hover:not(:disabled) .material-symbols-outlined {
+  transform: translateX(3px);
+}
+
+.enter-btn .material-symbols-outlined {
+  transition: transform var(--md-duration-short) var(--md-easing-standard);
 }
 
 .enter-btn:active:not(:disabled) {
@@ -607,8 +624,9 @@ a:focus-visible,
 }
 
 .enter-btn:disabled {
-  background: rgba(230, 225, 233, 0.12);
-  color: rgba(230, 225, 233, 0.38);
+  background: var(--md-surface-container-highest);
+  color: var(--md-on-surface-variant);
+  opacity: 0.38;
   cursor: not-allowed;
   box-shadow: none;
 }
@@ -662,6 +680,14 @@ a:focus-visible,
   font-size: 1.5rem;
   font-weight: 500;
   color: var(--md-on-surface);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.room-chooser-header h3 .material-symbols-outlined {
+  font-size: 1.4rem;
+  color: var(--md-primary);
 }
 
 .room-chooser-subtitle {
@@ -685,6 +711,27 @@ a:focus-visible,
   cursor: pointer;
   transition: background var(--md-duration-short) var(--md-easing-standard);
   white-space: nowrap;
+}
+
+/* Icon-only close button, matching the reader modal's close affordance. */
+.room-chooser-close {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--md-on-surface-variant);
+}
+
+.room-chooser-close .material-symbols-outlined {
+  font-size: 1.35rem;
+}
+
+.room-chooser-close:hover {
+  background: var(--hover-overlay);
+  color: var(--md-on-surface);
 }
 
 .room-chooser-close:hover,
@@ -719,6 +766,8 @@ a:focus-visible,
   border-radius: var(--md-shape-sm);
   padding: 0.6rem 0.8rem;
   font-family: inherit;
+  transition: border-color var(--md-duration-short) var(--md-easing-standard),
+    box-shadow var(--md-duration-short) var(--md-easing-standard);
 }
 
 .room-filter-row {
@@ -737,6 +786,8 @@ a:focus-visible,
   border-radius: var(--md-shape-sm);
   padding: 0.6rem 0.8rem;
   font-family: inherit;
+  transition: border-color var(--md-duration-short) var(--md-easing-standard),
+    box-shadow var(--md-duration-short) var(--md-easing-standard);
 }
 
 .room-create-row input:focus,
@@ -745,6 +796,7 @@ a:focus-visible,
 .room-filter-row select:focus {
   outline: none;
   border-color: var(--md-primary);
+  box-shadow: 0 0 0 1px var(--md-primary);
 }
 
 .room-filter-row select option {
@@ -764,25 +816,96 @@ a:focus-visible,
   padding: 0.85rem;
   background: var(--md-surface-container);
   box-shadow: var(--md-elevation-1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: border-color var(--md-duration-short) var(--md-easing-standard),
+    box-shadow var(--md-duration-short) var(--md-easing-standard),
+    transform var(--md-duration-short) var(--md-easing-standard);
+}
+
+.room-card:hover {
+  border-color: var(--md-primary);
+  box-shadow: var(--md-elevation-2);
+  transform: translateY(-2px);
+}
+
+/* The room the player is already in, so the grid always shows where you are. */
+.room-card.current {
+  border-color: var(--md-primary);
+  background: var(--md-surface-container-high);
+  box-shadow: inset 3px 0 0 var(--md-primary), var(--md-elevation-1);
+}
+
+.room-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 
 .room-card h4 {
   font-size: 1rem;
   font-weight: 500;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0;
   color: var(--md-on-surface);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Invite-only marker beside the room name. */
+.room-card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex-shrink: 0;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--md-shape-full);
+  background: var(--md-warning-container);
+  color: var(--md-on-warning-container);
+}
+
+.room-card-badge .material-symbols-outlined {
+  font-size: 0.8rem;
 }
 
 .room-card p {
   color: var(--text-muted);
   font-size: 0.82rem;
   line-height: 1.35;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0;
+}
+
+.room-card-hint {
+  font-size: 0.72rem;
+  font-style: italic;
+}
+
+/* Topic tags rendered as M3 assist chips under the meta line. */
+.room-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.room-card-tag {
+  font-size: 0.65rem;
+  font-weight: 500;
+  padding: 0.12rem 0.5rem;
+  border-radius: var(--md-shape-full);
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
 }
 
 .room-card-actions {
   display: flex;
   gap: 0.45rem;
+  margin-top: auto;
 }
 
 .room-join-btn {
@@ -795,6 +918,16 @@ a:focus-visible,
   font-weight: 500;
   font-size: 0.8rem;
   cursor: pointer;
+  transition: box-shadow var(--md-duration-short) var(--md-easing-standard),
+    transform var(--md-duration-short) var(--md-easing-standard);
+}
+
+.room-join-btn:hover:not(:disabled) {
+  box-shadow: var(--md-elevation-1);
+}
+
+.room-join-btn:active:not(:disabled) {
+  transform: scale(0.96);
 }
 
 .room-join-btn:disabled {
@@ -1033,7 +1166,13 @@ a:focus-visible,
   align-items: center;
   gap: 0.5rem;
   box-shadow: var(--md-elevation-1);
-  transition: background var(--md-duration-short) var(--md-easing-standard);
+  transition: background var(--md-duration-short) var(--md-easing-standard),
+    border-color var(--md-duration-short) var(--md-easing-standard);
+}
+
+.hud-pill:hover {
+  background: var(--md-surface-container-highest);
+  border-color: var(--md-outline);
 }
 
 .tile-pill,
@@ -1258,17 +1397,21 @@ a:focus-visible,
   font-weight: 500;
   padding: 0.55rem 0.3rem;
   cursor: pointer;
+  border-radius: var(--md-shape-xs) var(--md-shape-xs) 0 0;
   transition: color var(--md-duration-short) var(--md-easing-standard),
-    border-color var(--md-duration-short) var(--md-easing-standard);
+    border-color var(--md-duration-short) var(--md-easing-standard),
+    background var(--md-duration-short) var(--md-easing-standard);
 }
 
 .builder-tab:hover {
   color: var(--md-on-surface);
+  background: var(--hover-overlay);
 }
 
 .builder-tab.active {
   color: var(--md-primary);
   border-bottom-color: var(--md-primary);
+  background: transparent;
 }
 
 .builder-tab-panel {
@@ -1298,7 +1441,7 @@ a:focus-visible,
   align-items: center;
   justify-content: space-between;
   background: var(--md-surface-container-low);
-  border: none;
+  border: 1px solid transparent;
   border-radius: var(--md-shape-sm);
   padding: 0.6rem 0.7rem;
   margin: 0.4rem 0;
@@ -1309,11 +1452,19 @@ a:focus-visible,
   text-transform: uppercase;
   color: var(--text-muted);
   cursor: pointer;
-  transition: background var(--md-duration-short) var(--md-easing-standard);
+  transition: background var(--md-duration-short) var(--md-easing-standard),
+    border-color var(--md-duration-short) var(--md-easing-standard),
+    color var(--md-duration-short) var(--md-easing-standard);
 }
 
 .accordion-row-header:hover {
   background: var(--hover-overlay);
+  border-color: var(--md-outline-variant);
+  color: var(--md-on-surface);
+}
+
+.accordion-row-header[aria-expanded="true"] {
+  color: var(--md-primary);
 }
 
 .accordion-row-chevron {
@@ -1351,11 +1502,13 @@ a:focus-visible,
   padding: 0.3rem 0.7rem;
   cursor: pointer;
   transition: background var(--md-duration-short) var(--md-easing-standard),
-    color var(--md-duration-short) var(--md-easing-standard);
+    color var(--md-duration-short) var(--md-easing-standard),
+    border-color var(--md-duration-short) var(--md-easing-standard);
 }
 
 .catalog-filter-chip:hover {
   background: var(--hover-overlay);
+  border-color: var(--md-outline);
 }
 
 .catalog-filter-chip.active {
@@ -1383,12 +1536,14 @@ a:focus-visible,
   padding: 0.5rem 0.4rem 1rem;
   cursor: pointer;
   transition: border-color var(--md-duration-short) var(--md-easing-standard),
-    box-shadow var(--md-duration-short) var(--md-easing-standard);
+    box-shadow var(--md-duration-short) var(--md-easing-standard),
+    transform var(--md-duration-short) var(--md-easing-standard);
 }
 
 .catalog-card:hover {
   border-color: var(--md-primary);
   box-shadow: var(--md-elevation-2);
+  transform: translateY(-2px);
 }
 
 .catalog-card-thumb {
@@ -1769,7 +1924,9 @@ a:focus-visible,
 }
 
 .appearance-option-thumb .avatar-svg .eye-l,
-.appearance-option-thumb .avatar-svg .eye-r {
+.appearance-option-thumb .avatar-svg .eye-r,
+.appearance-option-thumb .avatar-svg .eye-ball,
+.appearance-option-thumb .avatar-svg .mouth {
   animation: none;
 }
 
@@ -1814,7 +1971,15 @@ a:focus-visible,
   font-weight: 500;
   font-size: 0.8rem;
   cursor: pointer;
-  transition: background var(--md-duration-short) var(--md-easing-standard);
+  transition: background var(--md-duration-short) var(--md-easing-standard),
+    border-color var(--md-duration-short) var(--md-easing-standard),
+    color var(--md-duration-short) var(--md-easing-standard);
+}
+
+.builder-secondary-btn:hover:not(:disabled) {
+  background: var(--md-surface-container-highest);
+  border-color: var(--md-outline);
+  color: var(--md-on-surface);
 }
 
 /* A pair of sibling actions that belong together (e.g. the room-scoped and
@@ -1828,10 +1993,6 @@ a:focus-visible,
 
 .builder-btn-row > .builder-secondary-btn {
   flex: 1;
-}
-
-.builder-secondary-btn:hover:not(:disabled) {
-  background: var(--md-surface-container-highest);
 }
 
 .builder-secondary-btn:disabled {
@@ -2062,11 +2223,13 @@ canvas.waypoint-picking {
   cursor: pointer;
   box-shadow: var(--md-elevation-1);
   transition: box-shadow var(--md-duration-short) var(--md-easing-standard),
-    transform var(--md-duration-short) var(--md-easing-standard);
+    transform var(--md-duration-short) var(--md-easing-standard),
+    filter var(--md-duration-short) var(--md-easing-standard);
 }
 
 .builder-primary-btn:hover:not(:disabled) {
   box-shadow: var(--md-elevation-2);
+  filter: brightness(1.06);
 }
 
 .builder-primary-btn:active:not(:disabled) {
@@ -2470,10 +2633,12 @@ canvas.waypoint-picking {
 }
 
 /* Eye blink — each avatar gets a unique animation delay via CSS var so they
-   don't all blink simultaneously. The delay is set inline on .avatar-svg. */
+   don't all blink simultaneously. The delay is set inline on .avatar-svg.
+   The blink squashes the inner .eye-ball group (transform-box: fill-box
+   keeps the squash centred on the eye itself). */
 .avatar-svg .eye-l,
 .avatar-svg .eye-r {
-  animation: eyeBlink 4s ease-in-out infinite;
+  animation: eyeBlink 4.4s ease-in-out infinite;
   transform-box: fill-box;
   transform-origin: center center;
 }
@@ -2483,9 +2648,48 @@ canvas.waypoint-picking {
 
 @keyframes eyeBlink {
   0%, 88%, 100% { transform: scaleY(1); }
-  92%            { transform: scaleY(0.06); }
+  92%            { transform: scaleY(0.08); }
   96%            { transform: scaleY(1); }
-  97%            { transform: scaleY(0.06); }  /* occasional double-blink */
+  97%            { transform: scaleY(0.08); }  /* occasional double-blink */
+}
+
+/* Occasional curious glance: the eye-balls dart sideways for a beat. Runs on
+   a much longer cycle than the blink so it reads as a rare, alive gesture. */
+.avatar-svg .eye-ball {
+  animation: eyeGlance 9s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+@keyframes eyeGlance {
+  0%, 78%, 100% { transform: translateX(0); }
+  82%           { transform: translateX(0.8px); }
+  86%           { transform: translateX(-0.6px); }
+  90%           { transform: translateX(0); }
+}
+
+/* Lips: a subtle idle smile-widen so the mouth isn't frozen mid-curve. */
+.avatar-svg .mouth {
+  animation: mouthIdle 5.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+@keyframes mouthIdle {
+  0%, 100% { transform: scaleY(1) translateY(0); }
+  50%      { transform: scaleY(1.12) translateY(0.2px); }
+}
+
+/* Talking — the open mouth chatters (squash/stretch) while the head bobs. */
+.avatar-svg.is-talking .mouth-open {
+  animation: mouthTalk 0.24s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center top;
+}
+
+@keyframes mouthTalk {
+  from { transform: scaleY(0.55); }
+  to   { transform: scaleY(1.1); }
 }
 
 /* Idle head bob — subtle breathing-like sway on the whole avatar */
@@ -2806,7 +3010,7 @@ canvas.waypoint-picking {
   color: var(--md-on-surface);
 }
 
-.chat-icon { font-size: 1.3rem; }
+.chat-icon { font-size: 1.3rem; color: var(--md-primary); }
 
 .chat-mode-toggle {
   display: flex;
@@ -2845,6 +3049,7 @@ canvas.waypoint-picking {
 .mode-btn.active {
   color: var(--md-on-secondary-container);
   background: var(--md-secondary-container);
+  font-weight: 600;
 }
 
 .recipient-select {
@@ -2898,6 +3103,11 @@ canvas.waypoint-picking {
   font-size: 0.84rem;
   line-height: 1.45;
   animation: msgSlide 0.25s ease;
+  transition: border-color var(--md-duration-short) var(--md-easing-standard);
+}
+
+.chat-message:hover {
+  border-color: var(--md-outline);
 }
 
 .chat-message.private {
@@ -2989,12 +3199,14 @@ canvas.waypoint-picking {
   color: var(--text);
   font-family: inherit;
   font-size: 0.88rem;
-  transition: border-color var(--md-duration-short) var(--md-easing-standard);
+  transition: border-color var(--md-duration-short) var(--md-easing-standard),
+    box-shadow var(--md-duration-short) var(--md-easing-standard);
 }
 
 .chat-form input:focus {
   outline: none;
   border-color: var(--md-primary);
+  box-shadow: 0 0 0 1px var(--md-primary);
 }
 
 .send-btn {
@@ -3008,13 +3220,18 @@ canvas.waypoint-picking {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.15s, box-shadow 0.15s;
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
   flex-shrink: 0;
 }
 
 .send-btn:hover {
   transform: scale(1.05);
   box-shadow: 0 4px 16px var(--accent-glow);
+  filter: brightness(1.06);
+}
+
+.send-btn:active {
+  transform: scale(0.95);
 }
 
 @media (max-width: 900px) {
@@ -3060,13 +3277,30 @@ canvas.waypoint-picking {
   border-radius: var(--md-shape-xl);
   box-shadow: var(--md-elevation-3);
   padding: 1.5rem;
+  animation: modalRise var(--md-duration-medium) var(--md-easing-emphasized) both;
+}
+
+@keyframes modalRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .escape-win-card {
   border-color: var(--md-success);
+  box-shadow: var(--md-elevation-3), 0 0 24px rgba(143, 217, 168, 0.18);
 }
 
 .escape-win-card .reader-modal-header h3 {
+  color: var(--md-success);
+}
+
+.escape-win-card .reader-modal-header h3 .material-symbols-outlined {
   color: var(--md-success);
 }
 
@@ -3083,6 +3317,14 @@ canvas.waypoint-picking {
   font-size: 1.4rem;
   font-weight: 500;
   color: var(--md-on-surface);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.reader-modal-header h3 .material-symbols-outlined {
+  font-size: 1.35rem;
+  color: var(--md-primary);
 }
 
 .reader-modal-close {
@@ -3247,10 +3489,15 @@ canvas.waypoint-picking {
   border-radius: var(--md-shape-md);
   cursor: pointer;
   background: var(--md-surface-container);
+  transition: background var(--md-duration-short) var(--md-easing-standard),
+    border-color var(--md-duration-short) var(--md-easing-standard),
+    transform var(--md-duration-short) var(--md-easing-standard);
 }
 
 .reader-book-list-item:hover {
   background: var(--md-surface-container-highest);
+  border-color: var(--md-outline);
+  transform: translateX(2px);
 }
 
 /* The open book / playing track, so the sidebar always shows where you are. */
@@ -3422,6 +3669,28 @@ canvas.waypoint-picking {
   margin: 0.5rem 0 1rem;
 }
 
+/* Puzzle prompt reads as a callout card, not bare body text. */
+#puzzle-modal-prompt {
+  padding: 0.85rem 1rem;
+  border-radius: var(--md-shape-md);
+  background: var(--md-surface-container-highest);
+  border-left: 3px solid var(--md-primary);
+  color: var(--md-on-surface);
+  line-height: 1.55;
+  margin-bottom: 0.75rem;
+}
+
+/* Escape briefing reads the same way, with the tertiary accent. */
+#escape-briefing-text {
+  padding: 0.85rem 1rem;
+  border-radius: var(--md-shape-md);
+  background: var(--md-surface-container-highest);
+  border-left: 3px solid var(--md-tertiary);
+  color: var(--md-on-surface);
+  line-height: 1.55;
+  margin-bottom: 0.75rem;
+}
+
 .media-video-frame iframe {
   width: 100%;
   height: 100%;
@@ -3510,6 +3779,27 @@ canvas.waypoint-picking {
 #dialogue-choice-list button {
   width: 100%;
   text-align: left;
+  border: 1px solid var(--md-outline-variant);
+  background: var(--md-surface-container-highest);
+  color: var(--md-on-surface);
+  border-radius: var(--md-shape-md);
+  padding: 0.6rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color var(--md-duration-short) var(--md-easing-standard),
+    background var(--md-duration-short) var(--md-easing-standard),
+    transform var(--md-duration-short) var(--md-easing-standard);
+}
+
+#dialogue-choice-list button:hover {
+  border-color: var(--md-primary);
+  background: var(--md-surface-container-high);
+  transform: translateX(2px);
+}
+
+#dialogue-choice-list button:active {
+  transform: scale(0.99);
 }
 
 #dialogue-answer {
@@ -3684,12 +3974,25 @@ canvas.waypoint-picking {
   text-decoration: none;
   font-size: 0.85rem;
   font-weight: 500;
-  transition: background var(--md-duration-short) var(--md-easing-standard);
+  transition: background var(--md-duration-short) var(--md-easing-standard),
+    border-color var(--md-duration-short) var(--md-easing-standard),
+    box-shadow var(--md-duration-short) var(--md-easing-standard);
 }
 
 .guide-back-link:hover,
 .guide-back-link:focus-visible {
   background: var(--md-surface-container-highest);
+  border-color: var(--md-primary);
+  box-shadow: var(--md-elevation-1);
+}
+
+.guide-back-link .material-symbols-outlined {
+  font-size: 1.1rem;
+  transition: transform var(--md-duration-short) var(--md-easing-standard);
+}
+
+.guide-back-link:hover .material-symbols-outlined {
+  transform: translateX(-3px);
 }
 
 .guide-toc {
@@ -3909,5 +4212,11 @@ canvas.waypoint-picking {
 .guide-footer {
   text-align: center;
   padding-top: 1.5rem;
+  border-top: 1px solid var(--md-outline-variant);
+  margin-top: 2rem;
+}
+
+.guide-footer .guide-back-link {
+  margin-top: 0;
 }
 
