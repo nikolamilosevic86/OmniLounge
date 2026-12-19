@@ -137,7 +137,7 @@ describe('renderAvatarSVG – required body parts', () => {
   it('contains shoe ellipses (4 ellipses for shoe top + highlight per shoe)', () => {
     // Shoes are rendered as 4 ellipses at the bottom
     const ellipseCount = countOccurrences(svg, '<ellipse ');
-    // head (3) + blush (2) + nose (1) + neck (2) + shoes (4) + eyes (10+) = lots
+    // head (3) + blush (2) + neck (2) + shoes (4) + eyes (4) = lots
     expect(ellipseCount).toBeGreaterThanOrEqual(12);
   });
 
@@ -147,16 +147,37 @@ describe('renderAvatarSVG – required body parts', () => {
     expect(rectCount).toBeGreaterThanOrEqual(6);
   });
 
-  it('contains eye whites (two white-filled ellipses)', () => {
+  it('contains two solid dark nice-avatar-style eyes', () => {
+    // Flat near-black ellipse eyes (no whites/iris/pupil stack)
+    expect(countOccurrences(svg, 'fill="#241a33"')).toBe(2);
+  });
+
+  it('wraps each eye in eye-l/eye-r groups with an inner eye-ball for blink', () => {
+    expect(svg).toContain('class="eye-l"');
+    expect(svg).toContain('class="eye-r"');
+    expect(countOccurrences(svg, 'class="eye-ball"')).toBe(2);
+  });
+
+  it('keeps a white glint on each eye', () => {
     expect(countOccurrences(svg, 'fill="white"')).toBeGreaterThanOrEqual(2);
+  });
+
+  it('renders eyebrows as separate brow-l/brow-r elements', () => {
+    expect(svg).toContain('class="brow-l"');
+    expect(svg).toContain('class="brow-r"');
+  });
+
+  it('renders an ink-stroke hook nose with the nose class', () => {
+    expect(svg).toContain('class="nose"');
   });
 
   it('contains rosy cheek blush ellipses', () => {
     expect(svg).toContain('#ffb3c6');
   });
 
-  it('contains a smile mouth path', () => {
-    expect(svg).toContain('#c0555a');
+  it('contains a single-stroke smile mouth with the mouth class', () => {
+    expect(svg).toContain('class="mouth"');
+    expect(svg).toContain('stroke="#241a33"');
   });
 
   it('contains a body path element', () => {
@@ -164,21 +185,37 @@ describe('renderAvatarSVG – required body parts', () => {
   });
 });
 
-// ─── Iris colour driven by username ───────────────────────────────────────────
+// ─── Talking mouth ────────────────────────────────────────────────────────────
 
-describe('renderAvatarSVG – iris colour from username', () => {
+describe('renderAvatarSVG – talking mouth', () => {
+  it('renders an open laughing mouth with tongue when talking', () => {
+    const svg = renderAvatarSVG(makeAvatar(), 'normal', 0, true);
+    expect(svg).toContain('class="mouth-open"');
+    expect(svg).toContain('#fc909f'); // tongue
+  });
+
+  it('renders the closed smile (no open mouth) when not talking', () => {
+    const svg = renderAvatarSVG(makeAvatar(), 'normal', 0, false);
+    expect(svg).not.toContain('class="mouth-open"');
+    expect(svg).toContain('class="mouth"');
+  });
+});
+
+// ─── Eye colour driven by username ───────────────────────────────────────────
+
+describe('renderAvatarSVG – eye colour from username', () => {
   const IRIS_COLORS = ['#3b82f6', '#10b981', '#8b5cf6', '#ef4444', '#f59e0b', '#06b6d4'];
 
-  it('produces a deterministic iris colour for a given username', () => {
+  it('produces a deterministic eye colour for a given username', () => {
     const svgA = renderAvatarSVG(makeAvatar({ username: 'Alice' }));
     const svgB = renderAvatarSVG(makeAvatar({ username: 'Alice' }));
-    // Both renders must contain the same iris colour
+    // Both renders must contain the same eye colour
     const matchedColor = IRIS_COLORS.find(c => svgA.includes(c));
     expect(matchedColor).toBeDefined();
     expect(svgB).toContain(matchedColor);
   });
 
-  it('can produce different iris colours for different usernames', () => {
+  it('can produce different eye colours for different usernames', () => {
     const colors = new Set();
     ['A', 'B', 'C', 'D', 'E', 'F'].forEach(u => {
       const svg = renderAvatarSVG(makeAvatar({ username: u }));
@@ -380,10 +417,12 @@ describe('renderAvatarSVG – accessory styles', () => {
     expect(svg).not.toContain('#6366f1'); // headphones accent colour
   });
 
-  it('"hat" renders a crown rect and a brim ellipse', () => {
+  it('"hat" renders a rounded beanie dome and folded brim band', () => {
     const svg = renderAvatarSVG(makeAvatar({ accessory: 'hat' }));
-    expect(svg).toContain('#e11d48'); // hat band
     expect(svg).toContain('#1e293b'); // hat body
+    // Folded brim band is a rounded rect (rx = half its height) in a lighter
+    // shade of the hat colour (#1e293b + 14 = #2c3749)
+    expect(svg).toContain('fill="#2c3749"');
   });
 
   it('"headphones" renders ear-pad rects with accent colour', () => {

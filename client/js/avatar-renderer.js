@@ -56,29 +56,39 @@ function gradientKey(avatar, size) {
 
 function buildHairBack(style, w, hcx, hcy, hrx, hry, hairC) {
   if (style === 'bald') return '';
-  const hl = shade(hairC, 46);
+  const dk = shade(hairC, -22);
   switch (style) {
-    // Strands stop around chest height. Anything much longer reads as two
-    // curtains hanging past the knees rather than as hair.
+    // Solid filled silhouettes (nice-avatar style) rather than stroke
+    // "strands" — strokes read as separate floating tails, fills read as hair.
     case 'long':
       return `
-        <path d="M${hcx - hrx * 0.88},${hcy - hry * 0.2}
-                 Q${hcx - hrx * 1.14},${hcy + hry * 1.0} ${hcx - hrx * 0.66},${hcy + hry * 2.15}"
-              stroke="${hairC}" stroke-width="${w * 0.13}" stroke-linecap="round" fill="none"/>
-        <path d="M${hcx + hrx * 0.88},${hcy - hry * 0.2}
-                 Q${hcx + hrx * 1.14},${hcy + hry * 1.0} ${hcx + hrx * 0.66},${hcy + hry * 2.15}"
-              stroke="${hairC}" stroke-width="${w * 0.13}" stroke-linecap="round" fill="none"/>
-        <path d="M${hcx - hrx * 0.92},${hcy + hry * 0.15}
-                 Q${hcx - hrx * 1.08},${hcy + hry * 1.05} ${hcx - hrx * 0.74},${hcy + hry * 1.85}"
-              stroke="${hl}" stroke-width="${w * 0.026}" stroke-linecap="round" fill="none" opacity="0.5"/>`;
+        <path d="M${hcx - hrx * 0.98},${hcy - hry * 0.3}
+                 Q${hcx - hrx * 1.3},${hcy + hry * 0.9} ${hcx - hrx * 1.02},${hcy + hry * 2.05}
+                 Q${hcx - hrx * 0.62},${hcy + hry * 2.3} ${hcx - hrx * 0.5},${hcy + hry * 1.9}
+                 Q${hcx - hrx * 0.72},${hcy + hry * 0.9} ${hcx - hrx * 0.6},${hcy + hry * 0.1}Z"
+              fill="${hairC}"/>
+        <path d="M${hcx + hrx * 0.98},${hcy - hry * 0.3}
+                 Q${hcx + hrx * 1.3},${hcy + hry * 0.9} ${hcx + hrx * 1.02},${hcy + hry * 2.05}
+                 Q${hcx + hrx * 0.62},${hcy + hry * 2.3} ${hcx + hrx * 0.5},${hcy + hry * 1.9}
+                 Q${hcx + hrx * 0.72},${hcy + hry * 0.9} ${hcx + hrx * 0.6},${hcy + hry * 0.1}Z"
+              fill="${hairC}"/>
+        <path d="M${hcx - hrx * 0.86},${hcy + hry * 0.4}
+                 Q${hcx - hrx * 1.02},${hcy + hry * 1.2} ${hcx - hrx * 0.78},${hcy + hry * 1.85}"
+              fill="none" stroke="${dk}" stroke-width="${w * 0.024}" stroke-linecap="round" opacity="0.5"/>
+        <path d="M${hcx + hrx * 0.86},${hcy + hry * 0.4}
+                 Q${hcx + hrx * 1.02},${hcy + hry * 1.2} ${hcx + hrx * 0.78},${hcy + hry * 1.85}"
+              fill="none" stroke="${dk}" stroke-width="${w * 0.024}" stroke-linecap="round" opacity="0.5"/>`;
     case 'ponytail':
       return `
-        <path d="M${hcx + hrx * 0.8},${hcy - hry * 0.05}
-                 Q${hcx + hrx * 1.42},${hcy + hry * 0.95} ${hcx + hrx * 0.72},${hcy + hry * 2.25}"
-              stroke="${hairC}" stroke-width="${w * 0.11}" stroke-linecap="round" fill="none"/>
-        <path d="M${hcx + hrx * 0.9},${hcy + hry * 0.2}
-                 Q${hcx + hrx * 1.34},${hcy + hry * 1.0} ${hcx + hrx * 0.82},${hcy + hry * 1.95}"
-              stroke="${hl}" stroke-width="${w * 0.022}" stroke-linecap="round" fill="none" opacity="0.5"/>`;
+        <path d="M${hcx + hrx * 0.72},${hcy - hry * 0.35}
+                 Q${hcx + hrx * 1.5},${hcy + hry * 0.35} ${hcx + hrx * 1.18},${hcy + hry * 1.7}
+                 Q${hcx + hrx * 1.05},${hcy + hry * 2.15} ${hcx + hrx * 0.72},${hcy + hry * 2.2}
+                 Q${hcx + hrx * 0.95},${hcy + hry * 1.5} ${hcx + hrx * 0.78},${hcy + hry * 0.7}
+                 Q${hcx + hrx * 0.68},${hcy + hry * 0.2} ${hcx + hrx * 0.5},${hcy - hry * 0.05}Z"
+              fill="${hairC}"/>
+        <path d="M${hcx + hrx * 0.92},${hcy + hry * 0.5}
+                 Q${hcx + hrx * 1.18},${hcy + hry * 1.1} ${hcx + hrx * 0.98},${hcy + hry * 1.9}"
+              fill="none" stroke="${dk}" stroke-width="${w * 0.022}" stroke-linecap="round" opacity="0.5"/>`;
     default:
       return '';
   }
@@ -92,95 +102,90 @@ function buildHairFront(style, w, hcx, hcy, hrx, hry, hairC) {
   const dk = shade(hairC, -28);
 
   switch (style) {
+    // Solid rounded cap with a soft fringe sweeping across the forehead —
+    // the nice-avatar "normal" look. No stray sideburn triangles.
     case 'short':
       return `
-        <path d="M${hcx - hrx * 1.02},${hcy - hry * 0.18}
-                 Q${hcx - hrx * 0.92},${hcy - hry * 1.5} ${hcx},${hcy - hry * 1.54}
-                 Q${hcx + hrx * 0.92},${hcy - hry * 1.5} ${hcx + hrx * 1.02},${hcy - hry * 0.18}
-                 L${hcx + hrx * 0.86},${hcy - hry * 0.24}
-                 Q${hcx + hrx * 0.72},${hcy - hry * 0.62} ${hcx + hrx * 0.1},${hcy - hry * 0.72}
-                 Q${hcx - hrx * 0.6},${hcy - hry * 0.66} ${hcx - hrx * 0.86},${hcy - hry * 0.24}Z"
+        <path d="M${hcx - hrx * 1.06},${hcy + hry * 0.12}
+                 Q${hcx - hrx * 1.12},${hcy - hry * 1.62} ${hcx},${hcy - hry * 1.62}
+                 Q${hcx + hrx * 1.12},${hcy - hry * 1.62} ${hcx + hrx * 1.06},${hcy + hry * 0.12}
+                 Q${hcx + hrx * 0.9},${hcy - hry * 0.42} ${hcx + hrx * 0.42},${hcy - hry * 0.62}
+                 Q${hcx - hrx * 0.1},${hcy - hry * 0.74} ${hcx - hrx * 0.62},${hcy - hry * 0.5}
+                 Q${hcx - hrx * 0.98},${hcy - hry * 0.3} ${hcx - hrx * 1.06},${hcy + hry * 0.12}Z"
               fill="${hairC}"/>
-        <path d="M${hcx - hrx * 0.5},${hcy - hry * 1.46}
-                 Q${hcx + hrx * 0.16},${hcy - hry * 1.1} ${hcx + hrx * 0.2},${hcy - hry * 0.7}
-                 Q${hcx - hrx * 0.3},${hcy - hry * 0.98} ${hcx - hrx * 0.86},${hcy - hry * 0.3}
-                 Q${hcx - hrx * 0.98},${hcy - hry * 1.16} ${hcx - hrx * 0.5},${hcy - hry * 1.46}Z"
-              fill="${dk}" opacity="0.55"/>
-        <path d="M${hcx - hrx * 1.0},${hcy - hry * 0.2} L${hcx - hrx * 0.92},${hcy + hry * 0.24}
-                 L${hcx - hrx * 0.78},${hcy - hry * 0.22}Z" fill="${hairC}"/>
-        <path d="M${hcx + hrx * 1.0},${hcy - hry * 0.2} L${hcx + hrx * 0.92},${hcy + hry * 0.24}
-                 L${hcx + hrx * 0.78},${hcy - hry * 0.22}Z" fill="${hairC}"/>
-        <path d="M${hcx - hrx * 0.42},${hcy - hry * 1.44}
-                 Q${hcx - hrx * 0.05},${hcy - hry * 1.24} ${hcx + hrx * 0.32},${hcy - hry * 1.3}"
-              fill="none" stroke="${hl}" stroke-width="${w * 0.028}" opacity="0.6" stroke-linecap="round"/>`;
+        <path d="M${hcx - hrx * 0.72},${hcy - hry * 1.4}
+                 Q${hcx - hrx * 0.1},${hcy - hry * 1.72} ${hcx + hrx * 0.52},${hcy - hry * 1.34}
+                 Q${hcx + hrx * 0.1},${hcy - hry * 1.5} ${hcx - hrx * 0.72},${hcy - hry * 1.4}Z"
+              fill="${hl}" opacity="0.5"/>
+        <path d="M${hcx - hrx * 1.0},${hcy - hry * 0.1}
+                 Q${hcx - hrx * 0.94},${hcy - hry * 0.9} ${hcx - hrx * 0.4},${hcy - hry * 1.3}"
+              fill="none" stroke="${dk}" stroke-width="${w * 0.022}" opacity="0.35" stroke-linecap="round"/>`;
 
     case 'long':
       return `
-        <path d="M${hcx - hrx * 1.04},${hcy - hry * 0.1}
-                 Q${hcx - hrx * 0.9},${hcy - hry * 1.52} ${hcx},${hcy - hry * 1.58}
-                 Q${hcx + hrx * 0.9},${hcy - hry * 1.52} ${hcx + hrx * 1.04},${hcy - hry * 0.1}
-                 L${hcx + hrx * 0.88},${hcy - hry * 0.2}
-                 Q${hcx + hrx * 0.66},${hcy - hry * 0.5} ${hcx + hrx * 0.06},${hcy - hry * 0.62}
-                 Q${hcx - hrx * 0.62},${hcy - hry * 0.5} ${hcx - hrx * 0.88},${hcy - hry * 0.2}Z"
+        <path d="M${hcx - hrx * 1.08},${hcy + hry * 0.3}
+                 Q${hcx - hrx * 1.18},${hcy - hry * 1.66} ${hcx},${hcy - hry * 1.66}
+                 Q${hcx + hrx * 1.18},${hcy - hry * 1.66} ${hcx + hrx * 1.08},${hcy + hry * 0.3}
+                 Q${hcx + hrx * 0.86},${hcy - hry * 0.5} ${hcx + hrx * 0.3},${hcy - hry * 0.66}
+                 Q${hcx - hrx * 0.3},${hcy - hry * 0.76} ${hcx - hrx * 0.78},${hcy - hry * 0.52}
+                 Q${hcx - hrx * 1.02},${hcy - hry * 0.3} ${hcx - hrx * 1.08},${hcy + hry * 0.3}Z"
               fill="${hairC}"/>
-        <path d="M${hcx - hrx * 0.06},${hcy - hry * 1.56}
-                 Q${hcx - hrx * 0.72},${hcy - hry * 1.14} ${hcx - hrx * 0.9},${hcy - hry * 0.2}
-                 L${hcx - hrx * 1.04},${hcy - hry * 0.1}
-                 Q${hcx - hrx * 1.0},${hcy - hry * 1.3} ${hcx - hrx * 0.06},${hcy - hry * 1.56}Z"
-              fill="${dk}" opacity="0.45"/>
-        <path d="M${hcx - hrx * 0.4},${hcy - hry * 1.46}
-                 Q${hcx - hrx * 0.05},${hcy - hry * 1.2} ${hcx + hrx * 0.3},${hcy - hry * 1.32}"
-              fill="none" stroke="${hl}" stroke-width="${w * 0.028}" opacity="0.6" stroke-linecap="round"/>
-        <path d="M${hcx + hrx * 0.22},${hcy - hry * 1.54}
-                 Q${hcx + hrx * 0.14},${hcy - hry * 0.6} ${hcx + hrx * 0.56},${hcy - hry * 0.02}"
-              fill="none" stroke="${dk}" stroke-width="${w * 0.03}" opacity="0.42" stroke-linecap="round"/>`;
+        <path d="M${hcx - hrx * 0.7},${hcy - hry * 1.42}
+                 Q${hcx - hrx * 0.05},${hcy - hry * 1.76} ${hcx + hrx * 0.6},${hcy - hry * 1.36}
+                 Q${hcx + hrx * 0.1},${hcy - hry * 1.54} ${hcx - hrx * 0.7},${hcy - hry * 1.42}Z"
+              fill="${hl}" opacity="0.5"/>
+        <path d="M${hcx - hrx * 1.02},${hcy - hry * 0.05}
+                 Q${hcx - hrx * 0.98},${hcy - hry * 0.95} ${hcx - hrx * 0.42},${hcy - hry * 1.34}"
+              fill="none" stroke="${dk}" stroke-width="${w * 0.022}" opacity="0.35" stroke-linecap="round"/>`;
 
     case 'curly':
       return `
-        <circle cx="${hcx - hrx * 0.66}" cy="${hcy - hry * 0.9}"  r="${hrx * 0.34}" fill="${hairC}"/>
-        <circle cx="${hcx - hrx * 0.16}" cy="${hcy - hry * 1.22}" r="${hrx * 0.35}" fill="${hairC}"/>
-        <circle cx="${hcx + hrx * 0.36}" cy="${hcy - hry * 1.18}" r="${hrx * 0.33}" fill="${hairC}"/>
-        <circle cx="${hcx + hrx * 0.78}" cy="${hcy - hry * 0.86}" r="${hrx * 0.31}" fill="${hairC}"/>
-        <circle cx="${hcx - hrx * 0.93}" cy="${hcy - hry * 0.34}" r="${hrx * 0.29}" fill="${hairC}"/>
-        <circle cx="${hcx + hrx * 0.93}" cy="${hcy - hry * 0.34}" r="${hrx * 0.29}" fill="${hairC}"/>
-        <circle cx="${hcx + hrx * 0.55}" cy="${hcy - hry * 1.44}" r="${hrx * 0.26}" fill="${dk}"/>
-        <circle cx="${hcx - hrx * 0.37}" cy="${hcy - hry * 1.38}" r="${hrx * 0.26}" fill="${dk}"/>
-        <circle cx="${hcx - hrx * 0.66}" cy="${hcy - hry * 0.9}"  r="${hrx * 0.12}" fill="${hl}" opacity="0.52"/>
-        <circle cx="${hcx + hrx * 0.36}" cy="${hcy - hry * 1.18}" r="${hrx * 0.1}"  fill="${hl}" opacity="0.52"/>`;
+        <path d="M${hcx - hrx * 1.04},${hcy + hry * 0.1}
+                 Q${hcx - hrx * 1.14},${hcy - hry * 1.6} ${hcx},${hcy - hry * 1.6}
+                 Q${hcx + hrx * 1.14},${hcy - hry * 1.6} ${hcx + hrx * 1.04},${hcy + hry * 0.1}
+                 Q${hcx + hrx * 0.88},${hcy - hry * 0.44} ${hcx + hrx * 0.4},${hcy - hry * 0.6}
+                 Q${hcx - hrx * 0.12},${hcy - hry * 0.72} ${hcx - hrx * 0.6},${hcy - hry * 0.48}
+                 Q${hcx - hrx * 0.96},${hcy - hry * 0.28} ${hcx - hrx * 1.04},${hcy + hry * 0.1}Z"
+              fill="${hairC}"/>
+        <circle cx="${hcx - hrx * 0.88}" cy="${hcy - hry * 0.72}" r="${hrx * 0.3}" fill="${hairC}"/>
+        <circle cx="${hcx - hrx * 0.3}" cy="${hcy - hry * 1.28}" r="${hrx * 0.32}" fill="${hairC}"/>
+        <circle cx="${hcx + hrx * 0.34}" cy="${hcy - hry * 1.3}" r="${hrx * 0.3}" fill="${hairC}"/>
+        <circle cx="${hcx + hrx * 0.9}" cy="${hcy - hry * 0.7}" r="${hrx * 0.28}" fill="${hairC}"/>
+        <circle cx="${hcx - hrx * 0.62}" cy="${hcy - hry * 1.02}" r="${hrx * 0.13}" fill="${hl}" opacity="0.55"/>
+        <circle cx="${hcx + hrx * 0.4}" cy="${hcy - hry * 1.06}" r="${hrx * 0.11}" fill="${hl}" opacity="0.55"/>
+        <circle cx="${hcx + hrx * 0.72}" cy="${hcy - hry * 0.5}" r="${hrx * 0.1}" fill="${dk}" opacity="0.5"/>`;
 
     case 'mohawk':
       return `
-        <path d="M${hcx - hrx * 0.2},${hcy - hry * 0.65}
-                 L${hcx - hrx * 0.14},${hcy - hry * 2.2}
-                 L${hcx},${hcy - hry * 2.45}
-                 L${hcx + hrx * 0.14},${hcy - hry * 2.2}
-                 L${hcx + hrx * 0.2},${hcy - hry * 0.65}Z"
+        <path d="M${hcx - hrx * 0.34},${hcy - hry * 0.5}
+                 Q${hcx - hrx * 0.3},${hcy - hry * 1.7} ${hcx - hrx * 0.08},${hcy - hry * 2.3}
+                 Q${hcx},${hcy - hry * 2.52} ${hcx + hrx * 0.08},${hcy - hry * 2.3}
+                 Q${hcx + hrx * 0.3},${hcy - hry * 1.7} ${hcx + hrx * 0.34},${hcy - hry * 0.5}
+                 Q${hcx},${hcy - hry * 0.72} ${hcx - hrx * 0.34},${hcy - hry * 0.5}Z"
               fill="${hairC}"/>
-        <path d="M${hcx - hrx * 0.08},${hcy - hry * 0.72}
-                 L${hcx - hrx * 0.04},${hcy - hry * 2.12}
-                 L${hcx + hrx * 0.06},${hcy - hry * 2.06}
-                 L${hcx + hrx * 0.06},${hcy - hry * 0.68}Z"
-              fill="${hl}" opacity="0.42"/>`;
+        <path d="M${hcx - hrx * 0.12},${hcy - hry * 0.66}
+                 Q${hcx - hrx * 0.1},${hcy - hry * 1.8} ${hcx + hrx * 0.02},${hcy - hry * 2.24}
+                 Q${hcx + hrx * 0.1},${hcy - hry * 1.7} ${hcx + hrx * 0.12},${hcy - hry * 0.7}Z"
+              fill="${hl}" opacity="0.45"/>
+        <path d="M${hcx - hrx * 0.98},${hcy - hry * 0.1}
+                 Q${hcx - hrx * 0.9},${hcy - hry * 0.85} ${hcx - hrx * 0.4},${hcy - hry * 1.2}"
+              fill="none" stroke="${dk}" stroke-width="${w * 0.02}" opacity="0.3" stroke-linecap="round"/>`;
 
     case 'ponytail':
       return `
-        <path d="M${hcx - hrx * 1.02},${hcy - hry * 0.14}
-                 Q${hcx - hrx * 0.88},${hcy - hry * 1.5} ${hcx},${hcy - hry * 1.56}
-                 Q${hcx + hrx * 0.88},${hcy - hry * 1.5} ${hcx + hrx * 1.02},${hcy - hry * 0.14}
-                 L${hcx + hrx * 0.86},${hcy - hry * 0.22}
-                 Q${hcx + hrx * 0.6},${hcy - hry * 0.72} ${hcx},${hcy - hry * 0.82}
-                 Q${hcx - hrx * 0.6},${hcy - hry * 0.72} ${hcx - hrx * 0.86},${hcy - hry * 0.22}Z"
+        <path d="M${hcx - hrx * 1.06},${hcy + hry * 0.1}
+                 Q${hcx - hrx * 1.12},${hcy - hry * 1.62} ${hcx},${hcy - hry * 1.62}
+                 Q${hcx + hrx * 1.12},${hcy - hry * 1.62} ${hcx + hrx * 1.06},${hcy + hry * 0.1}
+                 Q${hcx + hrx * 0.88},${hcy - hry * 0.46} ${hcx + hrx * 0.4},${hcy - hry * 0.62}
+                 Q${hcx - hrx * 0.12},${hcy - hry * 0.74} ${hcx - hrx * 0.62},${hcy - hry * 0.5}
+                 Q${hcx - hrx * 0.98},${hcy - hry * 0.3} ${hcx - hrx * 1.06},${hcy + hry * 0.1}Z"
               fill="${hairC}"/>
-        <g stroke="${dk}" stroke-width="${w * 0.018}" fill="none" opacity="0.42" stroke-linecap="round">
-          <path d="M${hcx - hrx * 0.62},${hcy - hry * 0.5} Q${hcx - hrx * 0.3},${hcy - hry * 1.36} ${hcx + hrx * 0.34},${hcy - hry * 1.48}"/>
-          <path d="M${hcx - hrx * 0.2},${hcy - hry * 0.78} Q${hcx + hrx * 0.12},${hcy - hry * 1.3} ${hcx + hrx * 0.62},${hcy - hry * 1.3}"/>
-          <path d="M${hcx + hrx * 0.28},${hcy - hry * 0.76} Q${hcx + hrx * 0.6},${hcy - hry * 1.1} ${hcx + hrx * 0.86},${hcy - hry * 0.96}"/>
-        </g>
-        <circle cx="${hcx + hrx * 0.82}" cy="${hcy - hry * 0.16}" r="${hrx * 0.17}" fill="${dk}"/>
-        <circle cx="${hcx + hrx * 0.78}" cy="${hcy - hry * 0.22}" r="${hrx * 0.06}" fill="${hl}" opacity="0.5"/>
-        <path d="M${hcx - hrx * 0.44},${hcy - hry * 1.44}
-                 Q${hcx - hrx * 0.08},${hcy - hry * 1.26} ${hcx + hrx * 0.28},${hcy - hry * 1.36}"
-              fill="none" stroke="${hl}" stroke-width="${w * 0.028}" opacity="0.6" stroke-linecap="round"/>`;
+        <path d="M${hcx - hrx * 0.7},${hcy - hry * 1.4}
+                 Q${hcx - hrx * 0.08},${hcy - hry * 1.74} ${hcx + hrx * 0.56},${hcy - hry * 1.34}
+                 Q${hcx + hrx * 0.1},${hcy - hry * 1.52} ${hcx - hrx * 0.7},${hcy - hry * 1.4}Z"
+              fill="${hl}" opacity="0.5"/>
+        <circle cx="${hcx + hrx * 0.86}" cy="${hcy - hry * 0.28}" r="${hrx * 0.16}" fill="${dk}"/>
+        <circle cx="${hcx + hrx * 0.82}" cy="${hcy - hry * 0.34}" r="${hrx * 0.055}" fill="${hl}" opacity="0.5"/>`;
 
     default:
       return '';
@@ -298,67 +303,83 @@ function buildAccessory(style, w, h, hcx, hcy, hrx, hry, bodyTop, bodyBot, cloth
   switch (style) {
 
     case 'hat': {
-      const hc      = '#1e293b';
-      const brimY   = hcy - hry * 1.1;
-      const crownW  = hrx * 0.9;
-      const crownH  = hry * 1.12;
+      // Rounded beanie: a dome that hugs the head curve + a folded brim band.
+      // The old flat-topped rect crown read as a bucket.
+      const hc     = '#1e293b';
+      const domeY  = hcy - hry * 1.02;
+      const domeH  = hry * 1.5;
+      const bandH  = hry * 0.34;
       return {
         back: '',
         front: `
-          <rect x="${hcx - crownW}" y="${brimY - crownH}" width="${crownW * 2}" height="${crownH}"
-                rx="${crownW * 0.1}" fill="${hc}"/>
-          <ellipse cx="${hcx}" cy="${brimY}" rx="${hrx * 1.24}" ry="${hry * 0.145}" fill="${hc}"/>
-          <rect x="${hcx - crownW * 0.88}" y="${brimY - crownH}" width="${crownW * 0.42}" height="${crownH}"
-                rx="${crownW * 0.05}" fill="${shade(hc, 26)}" opacity="0.22"/>
-          <rect x="${hcx - crownW}" y="${brimY - crownH * 0.38}" width="${crownW * 2}" height="${crownH * 0.14}"
-                fill="#e11d48" opacity="0.82"/>`,
+          <path d="M${hcx - hrx * 1.02},${domeY}
+                   Q${hcx - hrx * 1.06},${domeY - domeH} ${hcx},${domeY - domeH}
+                   Q${hcx + hrx * 1.06},${domeY - domeH} ${hcx + hrx * 1.02},${domeY}Z"
+                fill="${hc}"/>
+          <rect x="${hcx - hrx * 1.06}" y="${domeY - bandH}" width="${hrx * 2.12}" height="${bandH}"
+                rx="${bandH * 0.5}" fill="${shade(hc, 14)}"/>
+          <path d="M${hcx - hrx * 0.6},${domeY - domeH * 0.86}
+                   Q${hcx - hrx * 0.1},${domeY - domeH * 1.04} ${hcx + hrx * 0.5},${domeY - domeH * 0.8}"
+                fill="none" stroke="${shade(hc, 40)}" stroke-width="${w * 0.024}" opacity="0.5" stroke-linecap="round"/>
+          <circle cx="${hcx}" cy="${domeY - domeH + hry * 0.06}" r="${hrx * 0.09}" fill="${shade(hc, 40)}"/>`,
       };
     }
 
     case 'headphones': {
       const hpc = '#1e293b';
       const acc = '#6366f1';
-      const elX = hcx - hrx * 1.06;
-      const erX = hcx + hrx * 1.06;
-      const eY  = hcy - hry * 0.1;
-      const epW = w * 0.1;
-      const epH = hry * 0.54;
+      const elX = hcx - hrx * 1.04;
+      const erX = hcx + hrx * 1.04;
+      const eY  = hcy - hry * 0.05;
+      const epW = w * 0.11;
+      const epH = hry * 0.6;
       return {
         back: '',
         front: `
-          <path d="M${elX + epW * 0.5},${eY - hry * 0.44}
-                   Q${hcx},${hcy - hry * 1.75} ${erX - epW * 0.5},${eY - hry * 0.44}"
-                fill="none" stroke="${hpc}" stroke-width="${w * 0.06}"/>
-          <rect x="${elX - epW * 0.12}" y="${eY - hry * 0.42}" width="${epW}" height="${epH}"
-                rx="${epW * 0.36}" fill="${hpc}"/>
-          <rect x="${erX - epW * 0.88}" y="${eY - hry * 0.42}" width="${epW}" height="${epH}"
-                rx="${epW * 0.36}" fill="${hpc}"/>
-          <rect x="${elX - epW * 0.05}" y="${eY - hry * 0.32}" width="${epW * 0.74}" height="${epH * 0.7}"
-                rx="${epW * 0.26}" fill="${acc}"/>
-          <rect x="${erX - epW * 0.69}" y="${eY - hry * 0.32}" width="${epW * 0.74}" height="${epH * 0.7}"
-                rx="${epW * 0.26}" fill="${acc}"/>`,
+          <path d="M${elX},${eY - epH * 0.42}
+                   Q${hcx},${hcy - hry * 1.78} ${erX},${eY - epH * 0.42}"
+                fill="none" stroke="${hpc}" stroke-width="${w * 0.055}" stroke-linecap="round"/>
+          <rect x="${elX - epW * 0.5}" y="${eY - epH * 0.5}" width="${epW}" height="${epH}"
+                rx="${epW * 0.48}" fill="${hpc}"/>
+          <rect x="${erX - epW * 0.5}" y="${eY - epH * 0.5}" width="${epW}" height="${epH}"
+                rx="${epW * 0.48}" fill="${hpc}"/>
+          <rect x="${elX - epW * 0.32}" y="${eY - epH * 0.36}" width="${epW * 0.64}" height="${epH * 0.72}"
+                rx="${epW * 0.3}" fill="${acc}"/>
+          <rect x="${erX - epW * 0.32}" y="${eY - epH * 0.36}" width="${epW * 0.64}" height="${epH * 0.72}"
+                rx="${epW * 0.3}" fill="${acc}"/>
+          <rect x="${elX - epW * 0.22}" y="${eY - epH * 0.28}" width="${epW * 0.2}" height="${epH * 0.3}"
+                rx="${epW * 0.1}" fill="rgba(255,255,255,0.35)"/>
+          <rect x="${erX - epW * 0.22}" y="${eY - epH * 0.28}" width="${epW * 0.2}" height="${epH * 0.3}"
+                rx="${epW * 0.1}" fill="rgba(255,255,255,0.35)"/>`,
       };
     }
 
     case 'scarf': {
-      const sc  = '#f43f5e';
+      const sc   = '#f43f5e';
       const scHL = shade(sc, 36);
       const scDK = shade(sc, -30);
-      const sy   = bodyTop - hry * 0.06;
+      const sy   = bodyTop - hry * 0.04;
       return {
         back: '',
         front: `
-          <path d="M${hcx - hrx * 0.84},${sy}
-                   Q${hcx},${sy + hry * 0.34} ${hcx + hrx * 0.84},${sy}
-                   L${hcx + hrx * 0.78},${sy + hry * 0.31}
-                   Q${hcx},${sy + hry * 0.54} ${hcx - hrx * 0.78},${sy + hry * 0.31}Z"
+          <path d="M${hcx - hrx * 0.92},${sy}
+                   Q${hcx},${sy + hry * 0.42} ${hcx + hrx * 0.92},${sy}
+                   L${hcx + hrx * 0.86},${sy + hry * 0.4}
+                   Q${hcx},${sy + hry * 0.66} ${hcx - hrx * 0.86},${sy + hry * 0.4}Z"
                 fill="${sc}"/>
-          <path d="M${hcx - hrx * 0.2},${sy + hry * 0.19}
-                   L${hcx - hrx * 0.24},${sy + hry * 0.84}
-                   L${hcx + hrx * 0.24},${sy + hry * 0.72}"
-                fill="none" stroke="${scDK}" stroke-width="${w * 0.067}" stroke-linecap="round"/>
-          <path d="M${hcx - hrx * 0.6},${sy + hry * 0.03}
-                   Q${hcx},${sy + hry * 0.27} ${hcx + hrx * 0.6},${sy + hry * 0.03}"
+          <path d="M${hcx - hrx * 0.86},${sy + hry * 0.4}
+                   Q${hcx},${sy + hry * 0.66} ${hcx + hrx * 0.86},${sy + hry * 0.4}"
+                fill="none" stroke="${scDK}" stroke-width="${w * 0.02}" opacity="0.6"/>
+          <path d="M${hcx - hrx * 0.3},${sy + hry * 0.3}
+                   Q${hcx - hrx * 0.42},${sy + hry * 0.9} ${hcx - hrx * 0.2},${sy + hry * 1.35}
+                   Q${hcx + hrx * 0.12},${sy + hry * 1.42} ${hcx + hrx * 0.16},${sy + hry * 1.1}
+                   Q${hcx + hrx * 0.02},${sy + hry * 0.6} ${hcx + hrx * 0.14},${sy + hry * 0.32}Z"
+                fill="${sc}"/>
+          <path d="M${hcx - hrx * 0.24},${sy + hry * 0.5}
+                   Q${hcx - hrx * 0.3},${sy + hry * 0.95} ${hcx - hrx * 0.16},${sy + hry * 1.2}"
+                fill="none" stroke="${scDK}" stroke-width="${w * 0.018}" opacity="0.55" stroke-linecap="round"/>
+          <path d="M${hcx - hrx * 0.66},${sy + hry * 0.06}
+                   Q${hcx},${sy + hry * 0.34} ${hcx + hrx * 0.66},${sy + hry * 0.06}"
                 fill="none" stroke="${scHL}" stroke-width="${w * 0.022}" opacity="0.52"/>`,
       };
     }
@@ -477,9 +498,9 @@ export function renderAvatarSVG(avatar, size = 'normal', walkPhase = 0, talking 
   const lEX  = hcx - eSpr;
   const rEX  = hcx + eSpr;
 
-  // Iris colour derived from first character of username
+  // Eye colour derived from first character of username
   const EC    = ['#3b82f6', '#10b981', '#8b5cf6', '#ef4444', '#f59e0b', '#06b6d4'];
-  const irisC = EC[((avatar.username || '').charCodeAt(0) || 0) % EC.length];
+  const eyeC  = EC[((avatar.username || '').charCodeAt(0) || 0) % EC.length];
 
   // Leg colour
   const legC  = avatar.clothes === 'dress' ? shade('#f43f5e', -15)
@@ -812,32 +833,30 @@ export function renderAvatarSVG(avatar, size = 'normal', walkPhase = 0, talking 
              Q${hcx},${hcy + hry * 1.12} ${hcx + hrx * 0.82},${hcy + hry * 0.42}"
           fill="none" stroke="${skinDk}" stroke-width="${w * 0.02}" opacity="0.2"/>`;
 
-  // Eyes — large sparkly chibi eyes with blink animation classes
-  const svgEyes = `
-    <g class="eye-l">
-      <ellipse cx="${lEX}" cy="${eyeY}" rx="${eRX * 1.14}" ry="${eRY * 1.14}" fill="white"/>
-      <ellipse cx="${lEX}" cy="${eyeY + eRY * 0.08}" rx="${eRX * 0.73}" ry="${eRY * 0.84}" fill="${irisC}"/>
-      <ellipse cx="${lEX}" cy="${eyeY + eRY * 0.13}" rx="${eRX * 0.4}" ry="${eRY * 0.48}" fill="#111"/>
-      <ellipse cx="${lEX - eRX * 0.2}" cy="${eyeY - eRY * 0.26}" rx="${eRX * 0.19}" ry="${eRY * 0.23}"
-               fill="white" opacity="0.9"/>
-      <ellipse cx="${lEX + eRX * 0.19}" cy="${eyeY - eRY * 0.08}" rx="${eRX * 0.1}" ry="${eRY * 0.12}"
-               fill="white" opacity="0.65"/>
-      <path d="M${lEX - eRX * 1.16},${eyeY - eRY * 0.96}
-               Q${lEX},${eyeY - eRY * 1.42} ${lEX + eRX * 1.16},${eyeY - eRY * 0.96}"
-           fill="none" stroke="#1e0a00" stroke-width="${w * 0.025}" stroke-linecap="round"/>
-    </g>
-    <g class="eye-r">
-      <ellipse cx="${rEX}" cy="${eyeY}" rx="${eRX * 1.14}" ry="${eRY * 1.14}" fill="white"/>
-      <ellipse cx="${rEX}" cy="${eyeY + eRY * 0.08}" rx="${eRX * 0.73}" ry="${eRY * 0.84}" fill="${irisC}"/>
-      <ellipse cx="${rEX}" cy="${eyeY + eRY * 0.13}" rx="${eRX * 0.4}" ry="${eRY * 0.48}" fill="#111"/>
-      <ellipse cx="${rEX - eRX * 0.2}" cy="${eyeY - eRY * 0.26}" rx="${eRX * 0.19}" ry="${eRY * 0.23}"
-               fill="white" opacity="0.9"/>
-      <ellipse cx="${rEX + eRX * 0.19}" cy="${eyeY - eRY * 0.08}" rx="${eRX * 0.1}" ry="${eRY * 0.12}"
-               fill="white" opacity="0.65"/>
-      <path d="M${rEX - eRX * 1.16},${eyeY - eRY * 0.96}
-               Q${rEX},${eyeY - eRY * 1.42} ${rEX + eRX * 1.16},${eyeY - eRY * 0.96}"
-           fill="none" stroke="#1e0a00" stroke-width="${w * 0.025}" stroke-linecap="round"/>
+  // Face — nice-avatar style: flat near-black ellipse eyes with a single
+  // glint, thin ink eyebrows, an ink-stroke hook nose, and a single-stroke
+  // smile. Eyes/brows/mouth carry stable classes so CSS can animate them
+  // (blink, glance, talk) without the renderer knowing about animation.
+  const INK = '#241a33';
+
+  const svgBrows = `
+    <path class="brow-l" d="M${lEX - eRX * 1.05},${eyeY - eRY * 1.5}
+             Q${lEX},${eyeY - eRY * 1.95} ${lEX + eRX * 1.05},${eyeY - eRY * 1.42}"
+         fill="none" stroke="${INK}" stroke-width="${w * 0.026}" stroke-linecap="round"/>
+    <path class="brow-r" d="M${rEX - eRX * 1.05},${eyeY - eRY * 1.42}
+             Q${rEX},${eyeY - eRY * 1.95} ${rEX + eRX * 1.05},${eyeY - eRY * 1.5}"
+         fill="none" stroke="${INK}" stroke-width="${w * 0.026}" stroke-linecap="round"/>`;
+
+  const buildEye = (cx, cls) => `
+    <g class="${cls}">
+      <g class="eye-ball">
+        <ellipse cx="${cx}" cy="${eyeY}" rx="${eRX * 0.62}" ry="${eRY * 0.72}" fill="${INK}"/>
+        <ellipse cx="${cx}" cy="${eyeY}" rx="${eRX * 0.62}" ry="${eRY * 0.72}" fill="${eyeC}" opacity="0.28"/>
+        <ellipse cx="${cx - eRX * 0.16}" cy="${eyeY - eRY * 0.3}" rx="${eRX * 0.17}" ry="${eRY * 0.2}"
+                 fill="white" opacity="0.92"/>
+      </g>
     </g>`;
+  const svgEyes = buildEye(lEX, 'eye-l') + buildEye(rEX, 'eye-r');
 
   // Rosy chibi cheeks
   const blushY   = eyeY + eRY * 1.14;
@@ -847,25 +866,32 @@ export function renderAvatarSVG(avatar, size = 'normal', walkPhase = 0, talking 
     <ellipse cx="${hcx + hrx * 0.53}" cy="${blushY}" rx="${hrx * 0.23}" ry="${hry * 0.104}"
              fill="#ffb3c6" opacity="0.44"/>`;
 
-  // Tiny nose
+  // Tiny ink-stroke hook nose (nice-avatar "short" style)
   const noseY   = eyeY + eRY * 1.64;
   const svgNose = `
-    <ellipse cx="${hcx}" cy="${noseY}" rx="${hrx * 0.072}" ry="${hry * 0.045}"
-             fill="${skinDk}" opacity="0.36"/>`;
+    <path class="nose" d="M${hcx - hrx * 0.02},${noseY - hry * 0.16}
+             Q${hcx + hrx * 0.05},${noseY} ${hcx + hrx * 0.09},${noseY + hry * 0.05}
+             Q${hcx + hrx * 0.02},${noseY + hry * 0.13} ${hcx - hrx * 0.09},${noseY + hry * 0.1}"
+         fill="none" stroke="${INK}" stroke-width="${w * 0.024}" stroke-linecap="round" opacity="0.85"/>`;
 
-  // Cute upturned smile OR open talking mouth
+  // Cute upturned smile OR open laughing mouth (nice-avatar "peace"/"laugh")
   const mouthY   = noseY + hry * 0.22;
   const svgMouth = talking
-    ? `<ellipse cx="${hcx}" cy="${mouthY + hry * 0.09}" rx="${hrx * 0.18}" ry="${hry * 0.14}"
-               fill="#c0555a"/>
-       <ellipse cx="${hcx}" cy="${mouthY + hry * 0.11}" rx="${hrx * 0.12}" ry="${hry * 0.085}"
-               fill="#7a1f2e"/>`
-    : `<path d="M${hcx - hrx * 0.22},${mouthY}
-               Q${hcx},${mouthY + hry * 0.19} ${hcx + hrx * 0.22},${mouthY}"
-           fill="none" stroke="#c0555a" stroke-width="${w * 0.027}" stroke-linecap="round"/>
-       <path d="M${hcx - hrx * 0.14},${mouthY + hry * 0.03}
-               Q${hcx},${mouthY + hry * 0.12} ${hcx + hrx * 0.14},${mouthY + hry * 0.03}"
-           fill="#f87171" opacity="0.44"/>`;
+    ? `<g class="mouth-open">
+         <path d="M${hcx - hrx * 0.3},${mouthY}
+                  Q${hcx},${mouthY + hry * 0.62} ${hcx + hrx * 0.3},${mouthY}
+                  Q${hcx},${mouthY + hry * 0.16} ${hcx - hrx * 0.3},${mouthY}Z"
+              fill="${INK}"/>
+         <path d="M${hcx - hrx * 0.17},${mouthY + hry * 0.3}
+                  Q${hcx},${mouthY + hry * 0.52} ${hcx + hrx * 0.17},${mouthY + hry * 0.3}
+                  Q${hcx},${mouthY + hry * 0.4} ${hcx - hrx * 0.17},${mouthY + hry * 0.3}Z"
+              fill="#fc909f"/>
+       </g>`
+    : `<g class="mouth">
+         <path d="M${hcx - hrx * 0.24},${mouthY}
+                  Q${hcx},${mouthY + hry * 0.3} ${hcx + hrx * 0.24},${mouthY - hry * 0.02}"
+              fill="none" stroke="${INK}" stroke-width="${w * 0.03}" stroke-linecap="round"/>
+       </g>`;
 
   // ── assemble all layers ────────────────────────────────────────────────────
   const { back: accBack, front: accFront } =
@@ -920,6 +946,7 @@ export function renderAvatarSVG(avatar, size = 'normal', walkPhase = 0, talking 
     ${svgNeck}
     <g stroke="rgba(255,255,255,0.22)" stroke-width="${w * 0.014}" stroke-linejoin="round">${hBack}</g>
     ${svgHead}
+    ${svgBrows}
     ${svgEyes}
     ${svgBlush}
     ${svgNose}
